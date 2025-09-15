@@ -1,5 +1,3 @@
-#Online Exam Platform: Backend Foundation
-
 This project is a prototype of a backend system for an online exam platform. It is designed to handle a massive volume of test-takers, ensuring performance, accuracy, and scalability. The platform supports real-time answer submissions, calculates comprehensive results including ranks and percentiles, and provides predictive performance analytics for mock test-takers.
 
 ## Core Problems and Solutions
