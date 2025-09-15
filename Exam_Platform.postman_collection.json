@@ -1,0 +1,1001 @@
+{
+	"info": {
+		"_postman_id": "exam-platform-api-collection",
+		"name": " Exam Platform API",
+		"description": "Complete API collection for the Exam Platform",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "exam-platform"
+	},
+	"item": [
+		{
+			"name": "🔐 Authentication",
+			"item": [
+				{
+					"name": "Register User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    if (response.access_token) {",
+									"        pm.environment.set('auth_token', response.access_token);",
+									"        pm.environment.set('user_id', response.user.user_id);",
+									"        console.log('Token saved: ' + response.access_token.substring(0, 20) + '...');",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"{{user_email}}\",\n    \"name\": \"{{user_name}}\",\n    \"password\": \"{{user_password}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register a new user and automatically save the auth token"
+					},
+					"response": []
+				},
+				{
+					"name": "Login User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    if (response.access_token) {",
+									"        pm.environment.set('auth_token', response.access_token);",
+									"        pm.environment.set('user_id', response.user_id);",
+									"        console.log('Login successful, token saved');",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"{{user_email}}\",\n    \"password\": \"{{user_password}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login with existing credentials and save auth token"
+					},
+					"response": []
+				}
+			],
+			"description": "Authentication endpoints for user registration and login"
+		},
+		{
+			"name": "👑 Admin Operations",
+			"item": [
+				{
+					"name": "Create Sample Data",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const response = pm.response.json();",
+									"    if (response.data) {",
+									"        pm.environment.set('mock_test_id', response.data.mock_test_id);",
+									"        pm.environment.set('real_test_id', response.data.real_test_id);",
+									"        console.log('Test IDs saved:');",
+									"        console.log('Mock: ' + response.data.mock_test_id);",
+									"        console.log('Real: ' + response.data.real_test_id);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/create-sample-data",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"create-sample-data"
+							]
+						},
+						"description": "Create sample data including users, tests, and questions"
+					},
+					"response": []
+				},
+				{
+					"name": "List All Tests",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/tests",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"tests"
+							]
+						},
+						"description": "Get list of all available tests"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Test Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/test/{{mock_test_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"test",
+								"{{mock_test_id}}"
+							]
+						},
+						"description": "Get detailed information about a specific test including questions"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Mock Test",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"test_type\": \"mock\",\n    \"name\": \"CAT Mock Test 2024\",\n    \"question_count\": 100,\n    \"duration_minutes\": 120\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/create-test",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"create-test"
+							]
+						},
+						"description": "Create a new mock test"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Real Test",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"test_type\": \"real\",\n    \"name\": \"CAT 2024 Official\",\n    \"exam_pattern\": \"CAT\",\n    \"year\": 2024,\n    \"question_count\": 200\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/create-test",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"create-test"
+							]
+						},
+						"description": "Create a new real exam test"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Adaptive Test",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"test_type\": \"adaptive\",\n    \"name\": \"Adaptive Practice Test\",\n    \"target_user_level\": \"intermediate\",\n    \"question_count\": 50\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/create-test",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"create-test"
+							]
+						},
+						"description": "Create a new adaptive test"
+					},
+					"response": []
+				},
+				{
+					"name": "Start Test",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/admin/start-test/{{mock_test_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"start-test",
+								"{{mock_test_id}}"
+							]
+						},
+						"description": "Start a test (change status to ACTIVE)"
+					},
+					"response": []
+				}
+			],
+			"description": "Administrative operations for managing tests and data"
+		},
+		{
+			"name": "📝 Problem 1: Submissions",
+			"item": [
+				{
+					"name": "Submit Answer",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"question_id\": \"{{question_id}}\",\n    \"selected_answer\": \"A\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/submit-answer?test_id={{mock_test_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"submit-answer"
+							],
+							"query": [
+								{
+									"key": "test_id",
+									"value": "{{mock_test_id}}"
+								}
+							]
+						},
+						"description": "Submit an answer for a specific question"
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Multiple Answers",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"// Generate random question IDs and answers for bulk testing",
+									"const questionIds = [];",
+									"const answers = ['A', 'B', 'C', 'D'];",
+									"",
+									"for (let i = 1; i <= 5; i++) {",
+									"    const questionId = 'q_' + Math.random().toString(36).substr(2, 8);",
+									"    questionIds.push(questionId);",
+									"}",
+									"",
+									"pm.environment.set('bulk_question_ids', JSON.stringify(questionIds));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"question_id\": \"q_{{$randomAlphaNumeric}}\",\n    \"selected_answer\": \"{{$randomArrayElement([\"A\", \"B\", \"C\", \"D\"])}}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/submit-answer?test_id={{mock_test_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"submit-answer"
+							],
+							"query": [
+								{
+									"key": "test_id",
+									"value": "{{mock_test_id}}"
+								}
+							]
+						},
+						"description": "Submit answer with random question ID and answer for testing"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Submissions",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/user-submissions/{{mock_test_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user-submissions",
+								"{{mock_test_id}}"
+							]
+						},
+						"description": "Get all submissions by current user for a test"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Test Progress",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/test-progress/{{mock_test_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"test-progress",
+								"{{mock_test_id}}"
+							]
+						},
+						"description": "Get user's progress for a specific test with subject-wise breakdown"
+					},
+					"response": []
+				}
+			],
+			"description": "Submission endpoints for Problem 1: Efficient user submissions with real-time validation"
+		},
+		{
+			"name": "🏆 Problem 2: Results & Leaderboards",
+			"item": [
+				{
+					"name": "Calculate Test Results",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/calculate-results/{{mock_test_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"calculate-results",
+								"{{mock_test_id}}"
+							]
+						},
+						"description": "Calculate final results for all test participants (expensive operation)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Test Results",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/results/{{mock_test_id}}?limit=25&offset=0",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"results",
+								"{{mock_test_id}}"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "25"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						},
+						"description": "Get paginated results for a test"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Leaderboard",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/leaderboard/{{mock_test_id}}?limit=50",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"leaderboard",
+								"{{mock_test_id}}"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "50"
+								}
+							]
+						},
+						"description": "Get top performers leaderboard for a test"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Result",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/user-result/{{mock_test_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user-result",
+								"{{mock_test_id}}"
+							]
+						},
+						"description": "Get individual user's result for a test"
+					},
+					"response": []
+				}
+			],
+			"description": "Results and leaderboard endpoints for Problem 2: Scalable result calculations and rankings"
+		},
+		{
+			"name": "🔮 Problem 3: Predictions",
+			"item": [
+				{
+					"name": "Generate Prediction",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/predict-performance?mock_test_id={{mock_test_id}}&reference_exam=CAT&reference_year=2024",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"predict-performance"
+							],
+							"query": [
+								{
+									"key": "mock_test_id",
+									"value": "{{mock_test_id}}"
+								},
+								{
+									"key": "reference_exam",
+									"value": "CAT"
+								},
+								{
+									"key": "reference_year",
+									"value": "2024"
+								}
+							]
+						},
+						"description": "Generate performance prediction based on mock test results"
+					},
+					"response": []
+				},
+				{
+					"name": "Generate JEE Prediction",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/predict-performance?mock_test_id={{mock_test_id}}&reference_exam=JEE&reference_year=2024",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"predict-performance"
+							],
+							"query": [
+								{
+									"key": "mock_test_id",
+									"value": "{{mock_test_id}}"
+								},
+								{
+									"key": "reference_exam",
+									"value": "JEE"
+								},
+								{
+									"key": "reference_year",
+									"value": "2024"
+								}
+							]
+						},
+						"description": "Generate JEE performance prediction"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Prediction History",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/prediction-history?limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"prediction-history"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Get user's prediction history"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Prediction Analytics",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/prediction-analytics/{{mock_test_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"prediction-analytics",
+								"{{mock_test_id}}"
+							]
+						},
+						"description": "Get analytics about prediction accuracy for a mock test"
+					},
+					"response": []
+				}
+			],
+			"description": "Prediction endpoints for Problem 3: Predictive analytics for mock test takers"
+		},
+		{
+			"name": "🧪 Testing & Validation",
+			"item": [
+				{
+					"name": "Test Rate Limiting",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"question_id\": \"q_rate_limit_test\",\n    \"selected_answer\": \"A\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/submit-answer?test_id={{mock_test_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"submit-answer"
+							],
+							"query": [
+								{
+									"key": "test_id",
+									"value": "{{mock_test_id}}"
+								}
+							]
+						},
+						"description": "Test rate limiting - run this multiple times quickly to trigger 429 response"
+					},
+					"response": []
+				},
+				{
+					"name": "Test Duplicate Submission",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{auth_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"question_id\": \"{{question_id}}\",\n    \"selected_answer\": \"B\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/submit-answer?test_id={{mock_test_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"submit-answer"
+							],
+							"query": [
+								{
+									"key": "test_id",
+									"value": "{{mock_test_id}}"
+								}
+							]
+						},
+						"description": "Test duplicate submission prevention - should return error if question already answered"
+					},
+					"response": []
+				},
+				{
+					"name": "Test Invalid Token",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer invalid_token_123"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/user-result/{{mock_test_id}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"user-result",
+								"{{mock_test_id}}"
+							]
+						},
+						"description": "Test authentication failure with invalid token"
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								""
+							]
+						},
+						"description": "Basic health check to verify server is running"
+					},
+					"response": []
+				}
+			],
+			"description": "Testing endpoints for validation, error handling, and edge cases"
+		},
+		{
+			"name": "📊 Monitoring & Debug",
+			"item": [
+				{
+					"name": "API Documentation",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/docs",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"docs"
+							]
+						},
+						"description": "Access FastAPI auto-generated documentation"
+					},
+					"response": []
+				},
+				{
+					"name": "OpenAPI Schema",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/openapi.json",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"openapi.json"
+							]
+						},
+						"description": "Get OpenAPI schema for the API"
+					},
+					"response": []
+				}
+			],
+			"description": "Monitoring and debugging endpoints"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Auto-set question_id if not set",
+					"if (!pm.environment.get('question_id')) {",
+					"    pm.environment.set('question_id', 'q_' + Math.random().toString(36).substr(2, 8));",
+					"}"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Global test script to log response details",
+					"console.log('Response Status:', pm.response.code);",
+					"console.log('Response Time:', pm.response.responseTime + 'ms');",
+					"",
+					"// Check for rate limiting",
+					"if (pm.response.code === 429) {",
+					"    console.log('Rate limited! Wait before retrying.');",
+					"}",
+					"",
+					"// Check for authentication errors",
+					"if (pm.response.code === 401) {",
+					"    console.log('Authentication failed! Check your token.');",
+					"}"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "user_email",
+			"value": "admin@example.com",
+			"type": "string"
+		},
+		{
+			"key": "user_name",
+			"value": "Admin User",
+			"type": "string"
+		},
+		{
+			"key": "user_password",
+			"value": "password123",
+			"type": "string"
+		}
+	]
+}
